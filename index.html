@@ -213,7 +213,6 @@ const PRICE_DB_ALL = {
     "5x5cm":{"30":300,"50":425,"100":605,"200":1000}
   },
 
-  
   "minibrooch 2.5 cm": {
     "2.5 cm":{"10":80,"30":100,"50":165,"100":320}
   },
@@ -392,23 +391,26 @@ const PAGE = resolvePage();
 const PRICE_DB = {};
 if(PAGE){ PAGE.allowed.forEach(name => { if(PRICE_DB_ALL[name]) PRICE_DB[name] = PRICE_DB_ALL[name]; }); }
 
-const EXTRA_INFO = {
-  "minibrooch 2.5 cm: {
-    imgUrl:      "https://i.ibb.co/m5sPrk0d/7.png",
-    imgLink:     "https://ibb.co/xqvrKWYw",
-    note:        "📎 ดูภาพตัวอย่างลายที่ต้องการเคลือบ",
-    label:       "ระบุฟิล์มที่ต้องการ",
-    placeholder: "เช่น เคลือบหัวใจ",
-    required:    false
-  },
+const EXTRA_INFO = { 
+  
     "พวงกุญแจอะคริลิค ด้านเดียว(ราคาปกติ)": {
     imgUrl:      "https://i.ibb.co/m5sPrk0d/7.png",
-    imgLink:     "https://ibb.co/xqvrKWYw",
+    imgLink:     "https://ibb.co/m5n78P9k",
     note:        "📎 ดูภาพตัวอย่างอะไหล่ด้านบน แล้วระบุเบอร์อะไหล่ที่ต้องการ",
     label:       "ระบุเบอร์อะไหล่พิเศษ (ถ้ามี)",
     placeholder: "เช่น no.3",
     required:    false
   },
+
+    "minibrooch 2.5 cm": {
+    imgUrl:      "https://i.ibb.co/m5n78P9k/MEITU-20261128-142120874.jpg",
+    imgLink:     "https://ibb.co/xqvrKWYw",
+    note:        "📎 ดูภาพตัวอย่างฟิล์มเคลือบ",
+    label:       "ระบุชื่อฟิล์ม",
+    placeholder: "เช่น เคลือบเกล็ดไฟ",
+    required:    false
+  },
+  
   "พวงกุญแจห้อยคู่": {
     imgUrl:      "https://i.ibb.co/m5sPrk0d/7.png",
     imgLink:     "https://ibb.co/xqvrKWYw",
