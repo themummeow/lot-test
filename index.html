@@ -519,6 +519,12 @@ const PART_ITEM = "พวงกุญแจอะคริลิค ด้าน
 const PART_FEE_PER_PIECE = 2;
 function isPartItem(type){ return type === PART_ITEM; }
 
+// ⭐ ตัวเลือกสีโซ่ (ไม่คิดเพิ่ม) แสดงรูปสีโซ่เฉพาะตัวเลือกนี้
+const CHAIN_QTY = ["50 ชิ้น ไม่คละลายเลือกสีโซ่ได้","100 ชิ้น ไม่คละลายเลือกสีโซ่ได้"];
+function extraKeyFor(type, qty){
+  return (isPartItem(type) && CHAIN_QTY.indexOf(qty) !== -1) ? qty : type;
+}
+
 // ⭐ สีไข่ปลา
 const FISH_COLORS = [
   { name:"#1 ฟ้าสด",  imgUrl:"https://i.ibb.co/RpsKqmZg/1688-image-share-808865ef97dc1c58e50b14a8a873660a.jpg" },
@@ -629,7 +635,8 @@ function checkItem(item){
   if(isFreeQty(type)) ok = ok && unitQty >= 200;
   else if(isPerPiece(type)) ok = ok && unitQty > 0;
   if(!fishValid(item)) ok = false;
-  if(extraVisible&&extraInp&&EXTRA_INFO[type]&&EXTRA_INFO[type].required&&!extraInp.value.trim()){
+  const exKey = extraKeyFor(type, qty);
+  if(extraVisible&&extraInp&&EXTRA_INFO[exKey]&&EXTRA_INFO[exKey].required&&!extraInp.value.trim()){
     ok = false; extraInp.style.borderColor='#d63384';
   } else if(extraInp){ extraInp.style.borderColor=''; }
   item.classList.toggle('error', !ok);
@@ -682,7 +689,7 @@ function addProduct(){
         <option value="">-- เลือกประเภทก่อน --</option>
       </select>
       <label id="qtylabel-${pc}">จำนวน</label>
-      <select class="p-qty" id="qty-${pc}" onchange="updateFishQty(${pc}); calculateTotal()">
+      <select class="p-qty" id="qty-${pc}" onchange="updateExtraInfo(${pc}); calculateTotal()">
         <option value="">-- เลือกขนาดก่อน --</option>
       </select>
       <div id="unitwrap-${pc}" style="display:none;">
@@ -807,6 +814,8 @@ function fishValid(item){
 
 function updateExtraInfo(pc){
   const type      = document.querySelector(`#product-${pc} .p-type`).value;
+  const qtyVal    = document.querySelector(`#product-${pc} .p-qty`)?.value || '';
+  const infoKey   = extraKeyFor(type, qtyVal);
   const extraBox  = document.getElementById(`extra-${pc}`);
   const extraImg  = document.getElementById(`extra-img-${pc}`);
   const extraLink = document.getElementById(`extra-img-link-${pc}`);
@@ -820,14 +829,14 @@ function updateExtraInfo(pc){
   const partBox = document.getElementById(`part-${pc}`);
   partBox.style.display = isPartItem(type) ? 'block' : 'none';
   if(!isPartItem(type)){ document.getElementById(`plus-${pc}`).value = ''; }
-  if(EXTRA_INFO[type]){
-    const info = EXTRA_INFO[type];
+  if(EXTRA_INFO[infoKey]){
+    const info = EXTRA_INFO[infoKey];
     extraImg.src          = info.imgUrl;
     extraLink.href        = info.imgLink;
     extraNote.innerHTML   = info.note.replace(/\n/g, '<br>');
     extraLbl.textContent  = info.label;
     extraInp.placeholder  = info.placeholder;
-    extraInp.value        = '';
+    if(extraBox.dataset.key !== infoKey){ extraInp.value = ''; extraBox.dataset.key = infoKey; }
     extraInp.style.borderColor = '';
     extraBox.style.display = 'block';
   } else {
