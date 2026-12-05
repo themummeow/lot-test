@@ -337,7 +337,7 @@ const GROUPS = {
   acrylic: {
     title: "กลุ่ม A: พวงกุญแจ / สแตนดี้ / อะคริลิค",
     items: [
-      "pro พวงกุญแจ/อะคริลิตไม่เจาะรู ❌คละลายไม่ได้|ไม่มีไข่ปลา",
+      "pro พวงกุญแจ/อะคริลิตไม่เจาะรู ❌คละลายไม่ได้|ฟรีไข่ปลา",
       "📥pro กิ๊บติดผม/hair clip",
       "พวงกุญแจอะคริลิค ด้านเดียว(ราคาปกติ)",
       "สแตนดี้อะคริลิค ด้านเดียว(ราคาปกติ)",
@@ -575,7 +575,7 @@ function getFishFee(item){
   const type = item.querySelector('.p-type').value;
   if(type !== FISH_ITEM) return 0;
   const choice = item.querySelector('.p-fish-choice').value;
-  if(choice !== 'รับไข่ปลา (หากเลือกสีเอง+เพิ่ม) ') return 0;
+  if(choice !== 'รับไข่ปลา หากเลือกสีเอง+เพิ่ม ') return 0;
   const pieces = parseInt(item.querySelector('.p-qty').value) || 0;
   return Math.round(pieces * FISH_FEE_PER_PIECE * 100) / 100;
 }
