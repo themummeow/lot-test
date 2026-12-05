@@ -171,7 +171,7 @@ input:focus, select:focus { outline:none; border-color:#76615b; }
 // ================================================================
 const PRICE_DB_ALL = {
 
-  "pro พวงกุญแจ/อะคริลิตไม่เจาะรู ❌คละลายไม่ได้|ฟรีไข่ปลา (หากเลือกสีเอง+เพิ่ม)": {
+  "pro พวงกุญแจ/อะคริลิตไม่เจาะรู ❌คละลายไม่ได้|ฟรีไข่ปลา": {
     "3cm เจาะรูพวงกุญแจ": {"50 ❌คละลายไม่ได้":120,"100 ❌คละลายไม่ได้":230,"200 ❌คละลายไม่ได้":400},
     "3cm ไม่เจาะรู": {"50 ❌คละลายไม่ได้":120,"100 ❌คละลายไม่ได้":230,"200 ❌คละลายไม่ได้":400},
     "4cm เจาะรูพวงกุญแจ": {"50 ❌คละลายไม่ได้":140,"100 ❌คละลายไม่ได้":260,"200 ❌คละลายไม่ได้":500},
@@ -575,7 +575,7 @@ function getFishFee(item){
   const type = item.querySelector('.p-type').value;
   if(type !== FISH_ITEM) return 0;
   const choice = item.querySelector('.p-fish-choice').value;
-  if(choice !== 'รับไข่ปลา') return 0;
+  if(choice !== 'รับไข่ปลา (หากเลือกสีเอง+เพิ่ม) ') return 0;
   const pieces = parseInt(item.querySelector('.p-qty').value) || 0;
   return Math.round(pieces * FISH_FEE_PER_PIECE * 100) / 100;
 }
